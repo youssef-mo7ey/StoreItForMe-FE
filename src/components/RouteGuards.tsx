@@ -1,18 +1,13 @@
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import type { JSX } from 'react';
-
-const LoadingSpinner = () => (
-  <div className="flex items-center justify-center min-h-screen">
-    <div className="text-xl text-gray-600">Loading...</div>
-  </div>
-);
+import { GlobalLoadingIndicator } from './GlobalLoadingIndicator';
 
 // ProtectedRoute: Only authenticated users
 export const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, isAuthLoading } = useAuth();
 
-  if (isAuthLoading) return <LoadingSpinner />;
+  if (isAuthLoading) return <GlobalLoadingIndicator />;
   
   return user ? children : <Navigate to="/auth/login" replace />;
 };
@@ -21,7 +16,7 @@ export const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
 export const GuestRoute = ({ children }: { children: JSX.Element }) => {
   const { user, isAuthLoading } = useAuth();
 
-  if (isAuthLoading) return <LoadingSpinner />;
+  if (isAuthLoading) return <GlobalLoadingIndicator />;
   
   return !user ? children : <Navigate to="/" replace />;
 };

@@ -1,12 +1,12 @@
-module.exports = {
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx}", // adjust to match your project files
-  ],
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#8BA7F8", // main logo color
+          DEFAULT: "#8BA7F8",
           50: "#F2F5FF",
           100: "#E0E7FF",
           200: "#BFC9FF",
@@ -23,3 +23,5 @@ module.exports = {
   },
   plugins: [],
 };
+
+export default config;

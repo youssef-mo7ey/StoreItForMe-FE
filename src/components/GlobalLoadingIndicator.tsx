@@ -1,3 +1,4 @@
+import { ProgressSpinner } from 'primereact/progressspinner';
 import { useApiLoading } from '../hooks/useApiLoading';
 
 export const GlobalLoadingIndicator = () => {
@@ -6,9 +7,10 @@ export const GlobalLoadingIndicator = () => {
   if (!loading) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50">
-      <div className="h-1 bg-blue-600">
-        <div className="h-full bg-blue-400 animate-pulse"></div>
+    <div className="fixed top-0  left-0 right-0 z-50">
+      <div className="h-screen bg-white opacity-75 flex items-center justify-center">
+        <ProgressSpinner style={{width: '50px', height: '50px'}} strokeWidth="8" fill="var(--surface-ground)" animationDuration=".5s" />
+
       </div>
     </div>
   );

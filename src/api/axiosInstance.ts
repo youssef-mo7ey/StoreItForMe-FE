@@ -1,5 +1,5 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
-import toast from 'react-hot-toast';
+import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
+import toast from "react-hot-toast";
 
 // Track active requests
 let activeRequests = 0;
@@ -20,12 +20,12 @@ export const setLoadingHandlers = (handlers: {
 
 // Create axios instance
 const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:4000/api',
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api",
   timeout: 30000,
   withCredentials: true, // Send cookies automatically
   headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
+    Accept: "application/json",
+    "Content-Type": "application/json",
   },
 });
 
@@ -34,23 +34,23 @@ axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // Increment active requests counter
     activeRequests++;
-    
+
     // Start loading via context
     if (loadingHandlers) {
       loadingHandlers.startLoading();
     }
-    
+
     return config;
   },
   (error: AxiosError) => {
     // Decrement counter on request error
     activeRequests--;
-    
+
     // Stop loading if no active requests
     if (activeRequests === 0 && loadingHandlers) {
       loadingHandlers.stopLoading();
     }
-    
+
     return Promise.reject(error);
   }
 );
@@ -60,32 +60,33 @@ axiosInstance.interceptors.response.use(
   (response) => {
     // Decrement counter on success
     activeRequests--;
-    
+
     // Stop loading if no more active requests
     if (activeRequests === 0 && loadingHandlers) {
       loadingHandlers.stopLoading();
     }
-    
+
     return response;
   },
   (error: AxiosError) => {
     // Decrement counter on error
     activeRequests--;
-    
+
     // Stop loading if no more active requests
     if (activeRequests === 0 && loadingHandlers) {
       loadingHandlers.stopLoading();
     }
 
     // Check if this request should skip showing toast
-    // @ts-ignore - custom config property
+    // @ts-expect-error - custom config property
     const skipErrorToast = error.config?.skipErrorToast;
 
     // Only show toast if not explicitly skipped
     if (!skipErrorToast) {
-      const message = 
-        error?.message || 
-        'Something went wrong';
+      const message =
+        error?.response?.data?.error ||
+        error?.message ||
+        "Something went wrong";
       toast.error(message);
     }
 
@@ -93,22 +94,22 @@ axiosInstance.interceptors.response.use(
     if (error.response) {
       switch (error.response.status) {
         case 401:
-          console.error('Unauthorized access');
+          console.error("Unauthorized access");
           break;
         case 403:
-          console.error('Forbidden access');
+          console.error("Forbidden access");
           break;
         case 404:
-          console.error('Resource not found');
+          console.error("Resource not found");
           break;
         case 500:
-          console.error('Server error');
+          console.error("Server error");
           break;
       }
     } else if (error.request) {
-      console.error('Network error - no response received');
+      console.error("Network error - no response received");
     } else {
-      console.error('Request setup error');
+      console.error("Request setup error");
     }
 
     return Promise.reject(error);

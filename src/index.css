@@ -1,1 +1,88 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer tailwind-base, primereact, tailwind-utilities;
+
+/* VITE ONLY: In "styled" mode you must add the PrimeReact Theme here. Do NOT include in "unstyled" mode */
+@import "primereact/resources/themes/lara-light-blue/theme.css";
+
+@layer tailwind-base {
+  @tailwind base;
+}
+
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
+
+@theme {
+  /* Brand color palette derived from #90a4f8 */
+  --color-brand-50: #f4f6ff;
+  --color-brand-100: #e9ecff;
+  --color-brand-200: #c8d0fd;
+  --color-brand-300: #a6b5fb;
+  --color-brand-400: #90a4f8; /* base color */
+  --color-brand-500: #6a84f5;
+  --color-brand-600: #526af1;
+  --color-brand-700: #3f56e6;
+  --color-brand-800: #3244c5;
+  --color-brand-900: #2736a1;
+
+  /* Text colors */
+  --text-brand: var(--color-brand-700);
+  --text-brand-hover: var(--color-brand-900);
+  --text-on-brand: #ffffff;
+
+  /* Button colors */
+  --btn-brand-bg: var(--color-brand-500);
+  --btn-brand-bg-hover: var(--color-brand-600);
+  --btn-brand-bg-active: var(--color-brand-700);
+  --btn-brand-text: var(--text-on-brand);
+
+  /* Animation easing */
+  --ease-fluid: cubic-bezier(0.3, 0, 0, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.app-card {
+  @apply bg-white shadow-md rounded-lg p-6 border border-gray-200;
+}
+.app-heading-1 {
+  @apply text-4xl font-bold text-gray-800 mb-4;
+}
+.app-heading-2 {
+  @apply text-3xl font-bold text-gray-800 mb-4;
+}
+.app-heading-3 {
+  @apply text-2xl font-bold text-gray-800 mb-4;
+}
+.app-heading-4 {
+  @apply text-xl font-bold text-gray-800 mb-4;
+}
+.app-heading-5 {
+  @apply text-lg font-bold text-gray-800 mb-4;
+}
+.app-link {
+  @apply text-blue-600 cursor-pointer hover:text-blue-800 underline active:text-red-500;
+}
+
+.app-button-primary {
+  @apply bg-brand-600 text-white ring-0 border-none hover:bg-brand-500 active:bg-brand-700 disabled:cursor-not-allowed;
+}
+.app-button-secondary {
+  @apply w-full bg-transparent ring-0 border border-brand-600 text-brand-600 hover:bg-brand-600 hover:text-white active:bg-brand-700 disabled:cursor-not-allowed;
+}
+.input-field {
+  @apply flex flex-col gap-1;
+}
+.hint-text {
+  @apply text-sm text-gray-500 mb-2;
+}
+.next-button {
+  @apply bg-black text-white px-4 py-2 rounded-xl border-0 ring-0 hover:bg-gray-800;
+}
+.app-box-container {
+  @apply hover:bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-4 cursor-pointer hover:border-brand-600;
+}

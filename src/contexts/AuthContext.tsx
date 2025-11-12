@@ -5,8 +5,28 @@ export interface User {
   id: string;
   email: string;
   name: string;
+  lastName?: string;
 }
 
+export interface RegisterObject {
+  email: string;
+  password: string;
+  name: string;
+  lastName?: string;
+  phone?: string;
+  agreedTerms: boolean;
+  marketingConsent: boolean;
+  role?: string;
+  collaborators?: Collaborators[];
+}
+
+export interface Collaborators {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string;
+  role: string;
+}
 export interface AuthContextType {
   user: User | null;
   isAuthLoading: boolean; // Only for initial auth check
@@ -49,11 +69,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setUser(response.data.user);
   };
 
-  const register = async (email: string, password: string, name: string) => {
+  const register = async (object: RegisterObject) => {
     const response = await axiosInstance.post("/auth/register", {
-      email,
-      password,
-      name,
+      ...object,
     });
     setUser(response.data.user);
   };
